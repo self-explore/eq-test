@@ -10,7 +10,7 @@
   --bg:#FFF6F9; --card:#FFFFFF;
   --shadow:0 10px 30px rgba(244,85,140,.12);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;text-shadow:none !important}
 html,body{margin:0;padding:0}
 body{
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
@@ -41,7 +41,6 @@ body{
 .cover-title{
   font-size:56px;line-height:1.1;margin:22px 0 10px;font-weight:900;letter-spacing:2px;
   color:var(--pink-d);
-  text-shadow:3px 3px 0 var(--yellow),6px 6px 0 rgba(244,85,140,.15);
 }
 .cover-title span{color:var(--orange)}
 .cover-sub{font-size:16px;color:var(--ink-2);margin:0 0 18px}
@@ -134,7 +133,7 @@ body{
 .hero-spark.s2{top:30px;right:26px;color:var(--mint);font-size:20px}
 .hero-spark.s3{bottom:20px;left:34px;color:var(--orange);font-size:18px}
 .hero-badge{display:inline-block;font-size:12px;font-weight:800;color:var(--pink-d);background:#fff;padding:6px 16px;border-radius:999px;border:2px dashed var(--pink)}
-.hero-score{font-size:84px;font-weight:900;line-height:1;color:var(--pink-d);margin:14px 0 6px;text-shadow:3px 3px 0 var(--yellow)}
+.hero-score{font-size:84px;font-weight:900;line-height:1;color:var(--pink-d);margin:14px 0 6px}
 .hero-score small{font-size:22px;margin-left:4px}
 .hero-sub{display:inline-block;font-size:17px;font-weight:900;color:var(--pink-d);background:#fff;padding:5px 18px;border-radius:999px;border:2px solid var(--pink);margin-bottom:8px}
 .hero-band{font-size:15px;font-weight:800;color:var(--orange)}
