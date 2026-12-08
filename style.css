@@ -136,7 +136,8 @@ body{
 .hero-badge{display:inline-block;font-size:12px;font-weight:800;color:var(--pink-d);background:#fff;padding:6px 16px;border-radius:999px;border:2px dashed var(--pink)}
 .hero-score{font-size:84px;font-weight:900;line-height:1;color:var(--pink-d);margin:14px 0 6px;text-shadow:3px 3px 0 var(--yellow)}
 .hero-score small{font-size:22px;margin-left:4px}
-.hero-band{font-size:20px;font-weight:900;color:var(--orange)}
+.hero-sub{display:inline-block;font-size:17px;font-weight:900;color:var(--pink-d);background:#fff;padding:5px 18px;border-radius:999px;border:2px solid var(--pink);margin-bottom:8px}
+.hero-band{font-size:15px;font-weight:800;color:var(--orange)}
 .hero-band span{font-size:13px;font-weight:600;color:var(--ink-2)}
 .hero-quote{font-size:14px;color:var(--ink-2);margin:10px 0 20px;font-style:italic}
 .gauge-wrap{max-width:340px;margin:0 auto}

@@ -1,6 +1,6 @@
 // ============================================================
 //  情商打分 · 逻辑层
-//  封面 → 答题(20题) → 分析动画 → 结果页
+//  封面 → 答题(40题) → 分析动画 → 结果页
 //  计分：每题选项 v(1~4) 求和 → 百分制；维度按各题 d 独立统计
 //  演示：URL 带 ?demo=xx 锁定总分（小红书素材截图用）
 // ============================================================
@@ -82,9 +82,9 @@ function compute() {
     dimN[dk] = (dimN[dk] || 0) + 1;
   });
 
-  // 映射到百分制：20题×4=80 满分 → 100；下限压到 30 让分档更有层次
-  let score = Math.round(30 + (totalV - QUESTIONS.length) / (QUESTIONS.length * 3) * 68);
-  score = Math.max(30, Math.min(99, score));
+  // 映射到百分制：40题×4=160 满分 → 99；最低 → 20，覆盖 20~99 共 80 个分值（精确到个位）
+  let score = Math.round(20 + (totalV - QUESTIONS.length) / (QUESTIONS.length * 3) * 79);
+  score = Math.max(20, Math.min(99, score));
   if (DEMO_SCORE !== null) score = DEMO_SCORE;
 
   // 各维度百分比
@@ -104,7 +104,8 @@ function compute() {
   const topKey = sorted[0].key, lowKey = sorted[sorted.length - 1].key;
 
   const band = BANDS.find(b => score >= b.min) || BANDS[BANDS.length - 1];
-  return { score, band, radar, topKey, lowKey, sorted };
+  const sub = SUB_TITLES.find(s => score >= s.min) || SUB_TITLES[SUB_TITLES.length - 1];
+  return { score, band, sub, radar, topKey, lowKey, sorted };
 }
 
 // ---------------- 雷达图 ----------------
@@ -170,11 +171,12 @@ function renderResult(r) {
       <div class="hero-spark s1">✦</div><div class="hero-spark s2">✧</div><div class="hero-spark s3">✦</div>
       <div class="hero-badge">你的情商答卷</div>
       <div class="hero-score">${r.score}<small>分</small></div>
+      <div class="hero-sub">${r.sub.emoji} ${r.sub.name}</div>
       <div class="hero-band">${r.band.emoji} ${r.band.label} <span>· ${r.band.tag}</span></div>
-      <p class="hero-quote">${r.band.quote}</p>
+      <p class="hero-quote">${r.sub.note}</p>
       <div class="gauge-wrap">
         <div class="gauge-track"><div class="gauge-fill" id="gauge-fill"></div></div>
-        <div class="gauge-marks"><span>暖心小朋友</span><span>人间清醒</span></div>
+        <div class="gauge-marks"><span>20 · 真实到发光</span><span>99 · 人间清醒</span></div>
       </div>
     </div>
 
@@ -248,7 +250,7 @@ function renderResult(r) {
     </div>
 
     <div class="r-foot fade" style="animation-delay:.34s">
-      <div class="foot-line">你是 <strong>${r.band.emoji} ${r.band.label}</strong> · ${r.score} 分<br>主打 <strong>${t.emoji} ${t.name}</strong></div>
+      <div class="foot-line">你是 <strong>${r.sub.emoji} ${r.sub.name}</strong> · ${r.score} 分<br>大段位 <strong>${r.band.emoji} ${r.band.label}</strong> · 主打 <strong>${t.emoji} ${t.name}</strong></div>
       <div class="foot-btns">
         <button class="btn-again" id="btn-again">再测一次</button>
         <button class="btn-share" id="btn-share">分享结果</button>
